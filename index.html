@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>청소년 가계부 + 모의 주식 투자</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>청소년 가계부 + 모의 주식 투자</h1>
+
+  <!-- 가계부 영역 -->
+  <section id="ledger-section" class="card">
+    <h2>가계부</h2>
+
+    <form id="ledger-form" class="form-row">
+      <input type="date" id="ledger-date" required />
+      <input type="text" id="ledger-item" placeholder="항목 (예: 점심)" required />
+      <select id="ledger-type">
+        <option value="income">수입</option>
+        <option value="expense">지출</option>
+      </select>
+      <input type="number" id="ledger-amount" placeholder="금액" min="0" required />
+      <button type="submit">추가</button>
+    </form>
+
+    <div class="summary">
+      <p>총 수입: <span id="total-income">0</span>원</p>
+      <p>총 지출: <span id="total-expense">0</span>원</p>
+      <p><strong>현재 잔액: <span id="balance">0</span>원</strong></p>
+    </div>
+
+    <ul id="ledger-list"></ul>
+  </section>
+
+  <!-- 모의 주식 영역 -->
+  <section id="stock-section" class="card">
+    <h2>모의 주식 투자</h2>
+    <p>현재 현금: <strong><span id="cash">1000000</span>원</strong></p>
+
+    <form id="stock-form" class="form-row">
+      <input type="text" id="stock-name" placeholder="종목명 (예: 삼성전자)" required />
+      <select id="stock-action">
+        <option value="buy">매수</option>
+        <option value="sell">매도</option>
+      </select>
+      <input type="number" id="stock-qty" placeholder="수량" min="1" required />
+      <input type="number" id="stock-price" placeholder="가격(1주당)" min="1" required />
+      <button type="submit">거래</button>
+    </form>
+
+    <h3>보유 주식</h3>
+    <ul id="holding-list"></ul>
+<!-- ★ 가격 그래프 -->
+  <h3>가격 그래프</h3>
+  <canvas id="priceChart"></canvas>
+    <h3>거래 내역</h3>
+    <ul id="stock-history"></ul>
+  </section>
+
+    <!-- 그래프 라이브러리 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- 내 자바스크립트 -->
+  <script src="app.js"></script>
+</body>
+</html>
